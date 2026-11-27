@@ -19,3 +19,13 @@ This is a separate experimental installer; the regular install.sh and uninstall.
 To remove the manager, first use Undo if desired, then remove ~/.local/bin/win2-7-personalizer and ~/.local/share/applications/win2-7-personalizer.desktop. Keep ~/.local/share/win2-7-personalizer while its wallpapers are active.
 If you tested the earlier experimental panel textures, use Undo before applying another change to restore the previous panel properties. Updating the manager alone will not reset a previously selected background. Old texture files are retained locally so a previously selected image does not disappear unexpectedly.
 Requires Python 3.9+, PyGObject GTK3 and xfconf-query. Visual validation in a real XFCE session is still required.
+
+## Aerobird profiles
+
+Download the official archive from https://www.xfce-look.org/p/2343514/ and extract the version intended for your XFCE release. The upstream download was not accessible during this change, so no additional upstream themes are bundled. Import from the extracted, trusted directory:
+
+```bash
+bash import-aerobird.sh /path/to/extracted-aerobird
+```
+
+The importer skips already installed themes, including our existing Aerobird and Aerobird-Blue. Reopen the manager to discover new variants. Select an Aerobird profile to preselect GTK, matching XFWM (if present), and suggested Angujanú/Kesú assets by color or Vista/XP family. Missing assets stay unchanged. Unrecognized colors remain selectable without automatic menu matching. You may override every suggestion before clicking Apply. Profiles never change XFCE panel layout, background settings, Docklike configuration, sound or icons. The pairings are suggestions, not verified pixel-perfect matches. Install Angujanú normally to obtain its Vista, XP, SilverXP and XP button resources.

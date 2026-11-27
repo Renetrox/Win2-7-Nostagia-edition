@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from theme_profiles import match_profile
 
 HOME = Path.home()
 DATA = Path(__file__).resolve().parent
@@ -194,6 +195,17 @@ def main():
     info = Gtk.Label(label="Choose components independently. Unchanged fields are never written.")
     info.set_line_wrap(True)
     outer.pack_start(info, False, False, 0)
+    profile_row = Gtk.Box(spacing=8)
+    outer.pack_start(profile_row, False, False, 0)
+    profile_row.pack_start(Gtk.Label(label="Aerobird profile"), False, False, 0)
+    profile = Gtk.ComboBoxText()
+    profile.append_text("Custom / independent")
+    profile_names = [name for name in opts["gtk"] if match_profile(name, opts)]
+    for name in profile_names:
+        profile.append_text(name)
+    profile.set_active(0)
+    profile.set_sensitive(bool(profile_names))
+    profile_row.pack_start(profile, True, True, 0)
     notebook = Gtk.Notebook()
     outer.pack_start(notebook, True, True, 0)
     combos = {}
@@ -217,6 +229,15 @@ def main():
     page("Appearance", [(k, l) for k, l, c, p, t in FIELDS[:4]] + [("wallpaper", "Wallpaper (all workspaces)")])
     page("Start menu", [(k, l) for k, l, s, o, f in MENU_FIELDS])
     page("Sounds", [(k, l) for k, l, c, p, t in FIELDS[4:]])
+    def load_profile(combo):
+        if combo.get_active() <= 0:
+            return
+        selection = match_profile(combo.get_active_text(), opts)
+        for key in ("gtk", "wm", "menu", "button"):
+            value = selection.get(key)
+            combos[key].set_active(list(opts[key]).index(value) + 1 if value in opts[key] else 0)
+        # A profile only preselects; all choices remain independently editable.
+    profile.connect("changed", load_profile)
     status = Gtk.Label(xalign=0)
     status.set_line_wrap(True)
     outer.pack_start(status, False, False, 0)
@@ -234,6 +255,7 @@ def main():
         try:
             changed = apply(values, opts)
             status.set_text("Applied. The Start button may restart the panel." if changed else "No changes.")
+            profile.set_active(0)
             for combo in combos.values():
                 combo.set_active(0)
         except Exception as exc:

@@ -9,6 +9,7 @@ command -v xfconf-query >/dev/null || { echo "Install xfconf first." >&2; exit 1
 }
 mkdir -p "$DEST/backgrounds" "$HOME/.local/bin" "$HOME/.local/share/applications"
 install -m 644 "$ROOT/personalize.py" "$DEST/personalize.py"
+install -m 644 "$ROOT/theme_profiles.py" "$DEST/theme_profiles.py"
 install -m 644 "$ROOT"/Files/backgrounds/*.jpg "$DEST/backgrounds/"
 cat > "$HOME/.local/bin/win2-7-personalizer" <<'EOF'
 #!/bin/sh
