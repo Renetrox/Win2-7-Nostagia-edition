@@ -26,6 +26,7 @@ git clone https://github.com/Renetrox/Win2-7-Nostagia-edition.git
 cd Win2-7-Nostagia-edition
 bash GUIInstall.sh
 ```
+<img width="596" height="569" alt="image" src="https://github.com/user-attachments/assets/a9e339b0-fd6d-44f2-bdb9-afeed405608e" />
 
 Si ya tienes el repositorio, basta con actualizarlo mediante `git pull` y ejecutar `bash GUIInstall.sh`.
 
