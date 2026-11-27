@@ -22,10 +22,10 @@ Requires Python 3.9+, PyGObject GTK3 and xfconf-query. Visual validation in a re
 
 ## Aerobird profiles
 
-Download the official archive from https://www.xfce-look.org/p/2343514/ and extract the version intended for your XFCE release. The upstream download was not accessible during this change, so no additional upstream themes are bundled. Import from the extracted, trusted directory:
+The repository now includes 36 additional Aerobird folders contributed by the maintainer (18 regular variants and their HDPI counterparts). The personalizer installer imports bundled themes automatically, skipping installed directories. Existing themes and the XFCE panel layout are not overwritten. These additional themes contain GTK3 and XFWM4 resources; do not assume they include native GTK2/GTK4 variants. For other trusted, extracted upstream archives, use:
 
 ```bash
 bash import-aerobird.sh /path/to/extracted-aerobird
 ```
 
-The importer skips already installed themes, including our existing Aerobird and Aerobird-Blue. Reopen the manager to discover new variants. Select an Aerobird profile to preselect GTK, matching XFWM (if present), and suggested Angujanú/Kesú assets by color or Vista/XP family. Missing assets stay unchanged. Unrecognized colors remain selectable without automatic menu matching. You may override every suggestion before clicking Apply. Profiles never change XFCE panel layout, background settings, Docklike configuration, sound or icons. The pairings are suggestions, not verified pixel-perfect matches. Install Angujanú normally to obtain its Vista, XP, SilverXP and XP button resources.
+The importer skips already installed themes, including our existing Aerobird and Aerobird-Blue. Reopen the manager to discover new variants. The actual bundled names Blush, Chocolate, Frost, Fuchsia, Lavendar, Leaf, Lime, Pumpkin, Ruby, Sea, Sky, Slate, Sun, Taupe, Twilight, Violet, Vista and XP-Royale (including -hdpi) are recognized. Pairings use the closest existing menu colors; they are approximate. Select an Aerobird profile to preselect GTK, matching XFWM (if present), and suggested Angujanú/Kesú assets by color or Vista/XP family. Missing assets stay unchanged. Unrecognized colors remain selectable without automatic menu matching. You may override every suggestion before clicking Apply. Profiles never change XFCE panel layout, background settings, Docklike configuration, sound or icons. The pairings are suggestions, not verified pixel-perfect matches. Install Angujanú normally to obtain its Vista, XP, SilverXP and XP button resources.

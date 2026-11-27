@@ -17,4 +17,5 @@ exec /usr/bin/python3 "$HOME/.local/share/win2-7-personalizer/personalize.py" "$
 EOF
 chmod +x "$HOME/.local/bin/win2-7-personalizer"
 printf '[Desktop Entry]\nType=Application\nName=Win2-7 Personalization\nComment=Choose desktop components independently\nExec="%s/.local/bin/win2-7-personalizer"\nIcon=preferences-desktop-theme\nCategories=Settings;DesktopSettings;\nTerminal=false\n' "$HOME" > "$HOME/.local/share/applications/win2-7-personalizer.desktop"
+bash "$ROOT/import-aerobird.sh" "$ROOT/Files/gtk3-theme"
 echo "Installed. Run: $HOME/.local/bin/win2-7-personalizer"
