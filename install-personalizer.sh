@@ -7,9 +7,8 @@ command -v xfconf-query >/dev/null || { echo "Install xfconf first." >&2; exit 1
 /usr/bin/python3 -c 'import gi; gi.require_version("Gtk", "3.0"); from gi.repository import Gtk' || {
     echo "Install python3-gi and gir1.2-gtk-3.0." >&2; exit 1;
 }
-mkdir -p "$DEST/panel" "$DEST/backgrounds" "$HOME/.local/bin" "$HOME/.local/share/applications"
+mkdir -p "$DEST/backgrounds" "$HOME/.local/bin" "$HOME/.local/share/applications"
 install -m 644 "$ROOT/personalize.py" "$DEST/personalize.py"
-install -m 644 "$ROOT"/Files/panel/original/Panel_*.png "$DEST/panel/"
 install -m 644 "$ROOT"/Files/backgrounds/*.jpg "$DEST/backgrounds/"
 cat > "$HOME/.local/bin/win2-7-personalizer" <<'EOF'
 #!/bin/sh

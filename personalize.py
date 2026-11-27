@@ -5,7 +5,6 @@ import configparser
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import tempfile
 
@@ -80,14 +79,6 @@ def read_ini():
         cfg.read(INI, encoding="utf-8")
     return cfg
 
-def panel_ids():
-    return sorted({m.group(1) for p in properties("xfce4-panel")
-                   if (m := re.match(r"^/panels/panel-(\d+)(?:/|$)", p))}, key=int)
-
-def texture_options():
-    return {p.stem.removeprefix("Panel_Win2-7"): str(p.resolve())
-            for p in sorted((DATA / "panel").glob("Panel_*.png"))}
-
 def discover():
     opts = {
         "gtk": names(THEMES, lambda p: (p / "gtk-3.0/gtk.css").is_file()),
@@ -97,7 +88,6 @@ def discover():
         "sound": names(SOUNDS, lambda p: (p / "index.theme").is_file()),
         "events": ["true", "false"], "feedback": ["true", "false"],
         "wallpaper": {p.name: str(p.resolve()) for p in sorted((DATA / "backgrounds").glob("*")) if p.suffix.lower() in (".jpg", ".jpeg", ".png")},
-        "panel": panel_ids(), "texture": {"Use GTK theme": "", **texture_options()},
     }
     cfg = read_ini()
     for key, label, section, option, folder in MENU_FIELDS:
@@ -147,16 +137,6 @@ def apply(selection, opts):
         if not props:
             raise RuntimeError("XFCE has not published wallpaper properties.")
         changes.extend(("xfce4-desktop", p, "string", path) for p in props)
-    texture = selection.get("texture")
-    if texture is not None:
-        panel = selection.get("panel")
-        if panel not in panel_ids():
-            raise ValueError("Select an existing panel first.")
-        root = "/panels/panel-" + panel
-        path = opts["texture"][texture]
-        if path:
-            changes.append(("xfce4-panel", root + "/background-image", "string", path))
-        changes.append(("xfce4-panel", root + "/background-style", "uint", "2" if path else "0"))
     cfg = read_ini()
     menu_changes = []
     for key, label, section, option, folder in MENU_FIELDS:
@@ -201,7 +181,7 @@ def apply(selection, opts):
 def main():
     import gi
     gi.require_version("Gtk", "3.0")
-    from gi.repository import Gtk, GdkPixbuf
+    from gi.repository import Gtk
     if os.geteuid() == 0:
         raise SystemExit("Run as your desktop user, never as root.")
     opts = discover()
@@ -235,22 +215,6 @@ def main():
             combos[key] = combo
         return grid
     page("Appearance", [(k, l) for k, l, c, p, t in FIELDS[:4]] + [("wallpaper", "Wallpaper (all workspaces)")])
-    panel_page = page("Panel", [("panel", "Target panel ID"), ("texture", "Original texture")])
-    preview = Gtk.Image()
-    panel_page.attach(preview, 0, 2, 2, 1)
-    def update_preview(combo):
-        name = combo.get_active_text()
-        path = opts["texture"].get(name)
-        if path:
-            try:
-                preview.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(path, 430, 58, True))
-            except Exception:
-                preview.clear()
-        else:
-            preview.clear()
-    combos["texture"].connect("changed", update_preview)
-    if len(opts["panel"]) == 1:
-        combos["panel"].set_active(1)
     page("Start menu", [(k, l) for k, l, s, o, f in MENU_FIELDS])
     page("Sounds", [(k, l) for k, l, c, p, t in FIELDS[4:]])
     status = Gtk.Label(xalign=0)
@@ -270,9 +234,8 @@ def main():
         try:
             changed = apply(values, opts)
             status.set_text("Applied. The Start button may restart the panel." if changed else "No changes.")
-            for key, combo in combos.items():
-                if key != "panel":
-                    combo.set_active(0)
+            for combo in combos.values():
+                combo.set_active(0)
         except Exception as exc:
             status.set_text(str(exc))
         undo.set_sensitive(JOURNAL.is_file())
